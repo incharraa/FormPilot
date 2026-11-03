@@ -6,7 +6,23 @@ import { useEffect, useRef, useState } from "react";
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
 import { supabase } from "./supabase";
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -30,7 +46,33 @@ import "./App.css";
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
 const createQuestion = () => ({
+
+  type: "multiple-choice",
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -46,7 +88,23 @@ const createQuestion = () => ({
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   text: "",
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -62,6 +120,14 @@ const createQuestion = () => ({
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   correctAnswer: 0,
 
  
@@ -70,7 +136,23 @@ const createQuestion = () => ({
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   marks: 1,
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -94,7 +176,31 @@ const createQuestion = () => ({
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
 function formatTime(seconds) {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -110,7 +216,23 @@ function formatTime(seconds) {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   return `${String(Math.floor(safe / 60)).padStart(2, "0")}:${String(
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -126,6 +248,14 @@ function formatTime(seconds) {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   ).padStart(2, "0")}`;
 
  
@@ -134,7 +264,31 @@ function formatTime(seconds) {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
 }
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -158,7 +312,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   const [page, setPage] = useState("home");
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -174,7 +344,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   const [authLoading, setAuthLoading] = useState(true);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -190,7 +376,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   const [title, setTitle] = useState("");
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -206,7 +408,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   const [duration, setDuration] = useState("30");
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -222,29 +440,67 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   const [questions, setQuestions] = useState([createQuestion()]);
+
+ 
 
   const [draftId, setDraftId] = useState(null);
 
+ 
+
   const [drafts, setDrafts] = useState([]);
+
+ 
 
   const [draftsLoading, setDraftsLoading] = useState(false);
 
+ 
+
   const [draftSaving, setDraftSaving] = useState(false);
+
+ 
 
   const [analyticsData, setAnalyticsData] = useState(null);
 
+ 
+
   const [analyticsLoading, setAnalyticsLoading] = useState(false);
+
+ 
 
   const [analyticsError, setAnalyticsError] = useState("");
 
+ 
+
   const [selectedQuizAnalytics, setSelectedQuizAnalytics] = useState(null);
+
+ 
 
   const [studentName, setStudentName] = useState("");
 
+ 
+
   const [studentRegisterNumber, setStudentRegisterNumber] = useState("");
 
+ 
+
   const [studentEmail, setStudentEmail] = useState("");
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -268,7 +524,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
   const [studentQuiz, setStudentQuiz] = useState(null);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -284,7 +564,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   const [shareLink, setShareLink] = useState("");
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -300,7 +596,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   const [loadingQuiz, setLoadingQuiz] = useState(false);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -324,7 +636,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
   const [timeLeft, setTimeLeft] = useState(0);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -340,7 +676,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   const [quizSubmitted, setQuizSubmitted] = useState(false);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -356,7 +708,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   const [finalResult, setFinalResult] = useState(null);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -380,7 +748,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
   const timerRef = useRef(null);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -396,7 +788,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   const submittedRef = useRef(false);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -412,9 +820,35 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   const warningsRef = useRef(0);
 
+ 
+
   const attemptStartedAtRef = useRef(null);
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -438,7 +872,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   const activeTitle = isSharedAttempt ? studentQuiz.title : title;
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -454,7 +904,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     ? studentQuiz.description
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -470,7 +936,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   const activeDuration = isSharedAttempt ? studentQuiz.duration : Number(duration);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -486,6 +968,14 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     ? studentQuiz.warning_limit
 
  
@@ -494,7 +984,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     : Number(warningLimit);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -518,7 +1024,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
   function goTo(nextPage) {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -534,6 +1064,14 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     window.scrollTo(0, 0);
 
  
@@ -542,7 +1080,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   }
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -566,7 +1128,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     setAuthError("");
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -582,7 +1160,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       const { error } = await supabase.auth.signInWithOAuth({
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -598,7 +1192,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         options: { redirectTo: window.location.origin },
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -614,7 +1224,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       if (error) throw error;
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -630,7 +1256,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       console.error("Google sign-in error:", error);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -646,7 +1288,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       alert(error.message || "Could not start Google sign-in.");
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -662,7 +1320,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   }
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -686,7 +1368,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     const { error } = await supabase.auth.signOut();
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -702,7 +1400,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       setAuthError(error.message || "Could not sign out.");
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -718,7 +1432,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       return;
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -734,7 +1464,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     setPage("home");
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -750,7 +1496,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   }
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -768,125 +1538,249 @@ function App() {
 
   async function loadAnalytics() {
 
+ 
+
     if (!session?.user?.id) return;
+
+ 
 
     setAnalyticsLoading(true);
 
+ 
+
     setAnalyticsError("");
+
+ 
 
     try {
 
+ 
+
       const { data, error } = await supabase.rpc("get_teacher_analytics");
+
+ 
 
       if (error) throw error;
 
+ 
+
       setAnalyticsData(data || { quiz_count: 0, attempt_count: 0, average_percent: 0, quizzes: [] });
+
+ 
 
     } catch (error) {
 
+ 
+
       console.error("Analytics load error:", error);
+
+ 
 
       setAnalyticsError(error.message || "Could not load analytics. Run the analytics SQL migration in Supabase first.");
 
+ 
+
     } finally {
+
+ 
 
       setAnalyticsLoading(false);
 
+ 
+
     }
 
+ 
+
   }
+
+ 
+
+ 
 
  
 
   async function openQuizAnalytics(quizId) {
 
+ 
+
     setAnalyticsLoading(true);
+
+ 
 
     setAnalyticsError("");
 
+ 
+
     try {
+
+ 
 
       const { data, error } = await supabase.rpc("get_quiz_analytics", { p_quiz_id: quizId });
 
+ 
+
       if (error) throw error;
+
+ 
 
       setSelectedQuizAnalytics(data);
 
+ 
+
       goTo("quiz-analytics");
+
+ 
 
     } catch (error) {
 
+ 
+
       console.error("Quiz analytics error:", error);
+
+ 
 
       setAnalyticsError(error.message || "Could not load this quiz report.");
 
+ 
+
       alert(error.message || "Could not load this quiz report.");
+
+ 
 
     } finally {
 
+ 
+
       setAnalyticsLoading(false);
+
+ 
 
     }
 
+ 
+
   }
+
+ 
+
+ 
 
  
 
   function downloadQuizCsv() {
 
+ 
+
     const report = selectedQuizAnalytics;
+
+ 
 
     if (!report?.attempts?.length) {
 
+ 
+
       alert("There are no attempts to export yet.");
+
+ 
 
       return;
 
+ 
+
     }
+
+ 
 
     const columns = ["Student name", "Register number", "Email", "Score", "Total marks", "Percentage", "Time taken (seconds)", "Tab warnings", "Submission reason", "Submitted at"];
 
+ 
+
     const rows = report.attempts.map((attempt) => [attempt.student_name, attempt.register_number, attempt.student_email, attempt.score, attempt.total_marks, attempt.total_marks > 0 ? (Number(attempt.score) / Number(attempt.total_marks) * 100).toFixed(2) : "0", attempt.duration_seconds, attempt.tab_warnings, attempt.submission_reason, attempt.submitted_at]);
+
+ 
 
     const escapeCell = (value) => `"${String(value ?? "").replaceAll('"', '""')}"`;
 
+ 
+
     const csv = [columns, ...rows].map((row) => row.map(escapeCell).join(",")).join("\r\n");
+
+ 
 
     const blob = new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8;" });
 
+ 
+
     const url = URL.createObjectURL(blob);
+
+ 
 
     const link = document.createElement("a");
 
+ 
+
     link.href = url;
+
+ 
 
     link.download = `${(report.quiz?.title || "quiz-results").replace(/[^a-z0-9-_]+/gi, "-")}-results.csv`;
 
+ 
+
     document.body.appendChild(link);
+
+ 
 
     link.click();
 
+ 
+
     link.remove();
 
+ 
+
     URL.revokeObjectURL(url);
+
+ 
 
   }
 
  
 
+ 
+
+ 
+
   useEffect(() => {
+
+ 
 
     if (page === "dashboard" && session?.user?.id) {
 
+ 
+
       loadDrafts();
+
+ 
 
       loadAnalytics();
 
+ 
+
     }
+
+ 
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
 
+ 
+
   }, [page, session?.user?.id]);
+
+ 
+
+ 
 
  
 
@@ -894,7 +1788,15 @@ function App() {
 
  
 
+ 
+
+ 
+
     if (!session) {
+
+ 
+
+ 
 
  
 
@@ -902,7 +1804,15 @@ function App() {
 
  
 
+ 
+
+ 
+
       return;
+
+ 
+
+ 
 
  
 
@@ -910,11 +1820,27 @@ function App() {
 
  
 
+ 
+
+ 
+
     goTo("dashboard");
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -930,7 +1856,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     if (!session) {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -946,7 +1888,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       signInWithGoogle();
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -962,7 +1920,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     }
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -974,7 +1948,19 @@ function App() {
 
  
 
+ 
+
+ 
+
     setStudentQuiz(null);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -990,7 +1976,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     setShareLink("");
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1006,6 +2008,14 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     goTo("builder");
 
  
@@ -1014,7 +2024,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   }
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1038,7 +2072,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     setQuestions((previous) =>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1054,7 +2104,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         question.id === id ? { ...question, [field]: value } : question
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1070,6 +2136,14 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     );
 
  
@@ -1078,7 +2152,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   }
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1102,7 +2200,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     setQuestions((previous) =>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1118,7 +2232,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         question.id === id
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1134,7 +2264,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
               ...question,
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1150,7 +2296,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
                 index === optionIndex ? value : option
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1166,7 +2328,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
             }
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1182,7 +2360,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       )
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1198,7 +2392,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   }
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1222,7 +2440,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     setQuestions((previous) =>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1238,7 +2472,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         question.id === id
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1254,7 +2504,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
           : question
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1270,6 +2536,14 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     );
 
  
@@ -1278,7 +2552,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   }
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1302,7 +2600,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     setQuestions((previous) =>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1318,7 +2632,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         if (question.id !== id || question.options.length <= 2) return question;
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1334,7 +2664,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         let correctAnswer = question.correctAnswer;
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1350,7 +2696,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         else if (optionIndex < correctAnswer) correctAnswer -= 1;
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1366,7 +2728,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       })
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1382,7 +2760,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   }
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1406,6 +2808,14 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     setQuestions((previous) => [...previous, createQuestion()]);
 
  
@@ -1414,7 +2824,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   }
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1438,7 +2872,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     setQuestions((previous) => {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1454,7 +2904,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       return previous.filter((question) => question.id !== id);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1470,7 +2936,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   }
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1488,165 +2978,333 @@ function App() {
 
   async function saveDraft() {
 
+ 
+
     if (!session?.user?.id) {
+
+ 
 
       alert("Please sign in with Google before saving a cloud draft.");
 
+ 
+
       return;
 
+ 
+
     }
+
+ 
 
     if (!title.trim()) {
 
+ 
+
       alert("Please enter a quiz title before saving the draft.");
+
+ 
 
       return;
 
+ 
+
     }
+
+ 
 
     setDraftSaving(true);
 
+ 
+
     setErrorMessage("");
+
+ 
 
     const draftRecord = {
 
+ 
+
       owner_id: session.user.id,
+
+ 
 
       title: title.trim(),
 
+ 
+
       description: description || "",
+
+ 
 
       duration: Number(duration) || 30,
 
+ 
+
       warning_limit: Number(warningLimit) || 3,
+
+ 
 
       questions: questions.map((question) => ({ ...question, marks: Number(question.marks) || 1 })),
 
+ 
+
       updated_at: new Date().toISOString(),
+
+ 
 
     };
 
+ 
+
     try {
+
+ 
 
       const result = draftId
 
+ 
+
         ? await supabase.from("quiz_drafts").update(draftRecord).eq("id", draftId).eq("owner_id", session.user.id).select("id").single()
+
+ 
 
         : await supabase.from("quiz_drafts").insert(draftRecord).select("id").single();
 
+ 
+
       if (result.error) throw result.error;
+
+ 
 
       setDraftId(result.data.id);
 
+ 
+
       await loadDrafts();
+
+ 
 
       alert("Draft saved to your FormPilot account!");
 
+ 
+
     } catch (error) {
+
+ 
 
       console.error("Save cloud draft error:", error);
 
+ 
+
       setErrorMessage(error.message || "Could not save the draft to Supabase.");
+
+ 
 
       alert(`Could not save draft.\n\n${error.message || "Check your login and Supabase permissions."}`);
 
+ 
+
     } finally {
+
+ 
 
       setDraftSaving(false);
 
+ 
+
     }
 
+ 
+
   }
+
+ 
+
+ 
 
  
 
   async function loadDrafts() {
 
+ 
+
     if (!session?.user?.id) { setDrafts([]); return; }
+
+ 
 
     setDraftsLoading(true);
 
+ 
+
     try {
+
+ 
 
       const { data, error } = await supabase.from("quiz_drafts")
 
+ 
+
         .select("id, title, description, duration, warning_limit, questions, created_at, updated_at")
+
+ 
 
         .eq("owner_id", session.user.id).order("updated_at", { ascending: false });
 
+ 
+
       if (error) throw error;
+
+ 
 
       setDrafts(data || []);
 
+ 
+
     } catch (error) {
+
+ 
 
       console.error("Load drafts error:", error);
 
+ 
+
       setErrorMessage(error.message || "Could not load your drafts.");
+
+ 
 
     } finally { setDraftsLoading(false); }
 
+ 
+
   }
+
+ 
+
+ 
 
  
 
   function openDraft(draft) {
 
+ 
+
     setDraftId(draft.id);
+
+ 
 
     setTitle(draft.title || "");
 
+ 
+
     setDescription(draft.description || "");
+
+ 
 
     setDuration(String(draft.duration || 30));
 
+ 
+
     setWarningLimit(String(draft.warning_limit || 3));
+
+ 
 
     setQuestions(Array.isArray(draft.questions) && draft.questions.length ? draft.questions : [createQuestion()]);
 
+ 
+
     setStudentQuiz(null);
+
+ 
 
     setShareCode("");
 
+ 
+
     setShareLink("");
+
+ 
 
     setErrorMessage("");
 
+ 
+
     goTo("builder");
 
+ 
+
   }
+
+ 
+
+ 
 
  
 
   async function deleteDraft(id) {
 
+ 
+
     if (!session?.user?.id || !window.confirm("Delete this draft permanently?")) return;
+
+ 
 
     try {
 
+ 
+
       const { error } = await supabase.from("quiz_drafts").delete().eq("id", id).eq("owner_id", session.user.id);
+
+ 
 
       if (error) throw error;
 
+ 
+
       if (draftId === id) setDraftId(null);
+
+ 
 
       await loadDrafts();
 
+ 
+
       alert("Draft deleted.");
+
+ 
 
     } catch (error) {
 
+ 
+
       console.error("Delete draft error:", error);
+
+ 
 
       alert(`Could not delete draft.\n\n${error.message || "Please try again."}`);
 
+ 
+
     }
+
+ 
 
   }
 
  
 
+ 
+
+ 
+
   function validateQuiz() {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1662,7 +3320,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     if (!questions.length) return "Please add at least one question.";
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1678,7 +3352,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       const question = questions[i];
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1694,7 +3384,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       if (question.options.length < 2 || question.options.some((option) => !option.trim())) {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1710,7 +3416,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       }
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1726,6 +3448,14 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     return "";
 
  
@@ -1734,7 +3464,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   }
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1758,7 +3512,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     const problem = validateQuiz();
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1774,7 +3544,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       alert(problem);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1790,7 +3576,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     }
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1806,6 +3608,14 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     goTo("preview");
 
  
@@ -1814,7 +3624,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   }
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1838,7 +3672,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     if (!session) {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1854,7 +3704,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       signInWithGoogle();
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1870,7 +3736,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     }
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1886,7 +3768,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     if (problem) {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1902,6 +3800,14 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       return;
 
  
@@ -1910,7 +3816,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     }
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1934,7 +3864,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     setErrorMessage("");
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1950,7 +3896,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       const { data, error } = await supabase.rpc("publish_quiz", {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1966,7 +3928,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         p_description: description,
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1982,7 +3960,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         p_warning_limit: Number(warningLimit),
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -1998,7 +3992,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
           id: question.id,
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2014,7 +4024,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
           options: question.options,
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2030,6 +4056,14 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
           marks: Number(question.marks) || 1,
 
  
@@ -2038,7 +4072,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         })),
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2062,6 +4112,22 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
       if (error) throw error;
 
  
@@ -2070,7 +4136,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       const code = data?.share_code;
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2094,7 +4176,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
       const url = new URL(window.location.href);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2110,7 +4216,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       url.searchParams.set("quiz", code);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2126,7 +4248,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       setShareLink(url.toString());
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2142,7 +4280,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     } catch (error) {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2158,7 +4312,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       setErrorMessage(error.message || "Could not publish the quiz.");
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2174,7 +4344,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     } finally {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2190,6 +4376,14 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     }
 
  
@@ -2198,7 +4392,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   }
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2222,7 +4440,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     if (!shareLink) return;
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2238,7 +4472,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       await navigator.clipboard.writeText(shareLink);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2254,7 +4504,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     } catch {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2270,6 +4536,14 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     }
 
  
@@ -2278,7 +4552,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   }
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2302,7 +4600,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     setLoadingQuiz(true);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2318,7 +4632,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     try {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2334,7 +4664,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         p_share_code: code,
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2350,7 +4696,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       if (error) throw error;
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2366,15 +4728,39 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       setStudentQuiz(data);
+
+ 
 
       setShareCode(code);
 
+ 
+
       setStudentName("");
+
+ 
 
       setStudentRegisterNumber("");
 
+ 
+
       setStudentEmail("");
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2390,7 +4776,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       setDescription(data.description || "");
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2406,7 +4808,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       setWarningLimit(String(data.warning_limit || 3));
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2422,7 +4840,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       setPreviewIndex(0);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2438,7 +4872,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       answersRef.current = {};
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2454,7 +4904,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       setQuizSubmitted(false);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2470,7 +4936,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       goTo("student-start");
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2486,7 +4968,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       console.error("Load quiz error:", error);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2502,7 +5000,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       goTo("link-error");
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2518,6 +5032,14 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       setLoadingQuiz(false);
 
  
@@ -2526,7 +5048,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     }
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2550,7 +5088,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
   useEffect(() => {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2574,7 +5136,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
     async function loadSession() {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2590,7 +5176,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       if (!mounted) return;
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2606,7 +5208,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         console.error("Session error:", error);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2622,7 +5240,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       }
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2638,7 +5272,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       setAuthLoading(false);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2654,7 +5304,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         localStorage.removeItem("formpilot-open-builder-after-login");
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2670,6 +5336,14 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       }
 
  
@@ -2678,7 +5352,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     }
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2702,7 +5400,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, newSession) => {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2718,7 +5432,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       setAuthLoading(false);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2734,7 +5464,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         localStorage.removeItem("formpilot-open-builder-after-login");
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2750,7 +5496,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       }
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2774,7 +5536,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
     return () => {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2790,7 +5576,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       subscription.unsubscribe();
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2806,7 +5608,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   }, []);
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2830,7 +5656,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     const code = new URLSearchParams(window.location.search).get("quiz");
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2846,7 +5688,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     // Only load the shared quiz once when the app opens.
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2862,7 +5720,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   }, []);
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2886,25 +5768,59 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     if (!studentName.trim() || !studentRegisterNumber.trim() || !studentEmail.trim()) {
+
+ 
 
       alert("Please enter your name, register number, and email before starting.");
 
-      return;
-
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(studentEmail.trim())) {
-
-      alert("Please enter a valid email address.");
+ 
 
       return;
+
+ 
 
     }
 
  
 
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(studentEmail.trim())) {
+
+ 
+
+      alert("Please enter a valid email address.");
+
+ 
+
+      return;
+
+ 
+
+    }
+
+ 
+
+ 
+
+ 
+
     const list = activeQuestions;
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2920,7 +5836,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       !question.text?.trim() || !Array.isArray(question.options) ||
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2936,7 +5868,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     )) {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2952,7 +5900,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       return;
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2968,7 +5932,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     if (timerRef.current) clearInterval(timerRef.current);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -2984,7 +5964,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     warningsRef.current = 0;
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3000,7 +5996,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     setStudentAnswers({});
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3016,7 +6028,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     setFinalResult(null);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3032,7 +6060,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     setPreviewIndex(0);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3042,7 +6086,17 @@ function App() {
 
     attemptStartedAtRef.current = Date.now();
 
+ 
+
     deadlineRef.current = Date.now() + Number(activeDuration) * 60 * 1000;
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3058,7 +6112,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     setQuizStarted(true);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3074,7 +6144,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   }
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3098,7 +6192,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     if (submittedRef.current) return;
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3114,7 +6224,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     if (timerRef.current) {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3130,6 +6256,14 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       timerRef.current = null;
 
  
@@ -3138,7 +6272,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     }
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3162,7 +6320,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     if (isSharedAttempt && shareCode) {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3178,7 +6352,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         const answersForServer = Object.fromEntries(
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3194,7 +6384,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         );
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3204,23 +6410,49 @@ function App() {
 
         const { data, error } = await supabase.rpc("submit_quiz_and_record", {
 
+ 
+
           p_share_code: shareCode,
+
+ 
 
           p_answers: answersForServer,
 
+ 
+
           p_student_name: studentName.trim(),
+
+ 
 
           p_register_number: studentRegisterNumber.trim(),
 
+ 
+
           p_student_email: studentEmail.trim(),
+
+ 
 
           p_tab_warnings: Number(warningsRef.current) || 0,
 
+ 
+
           p_submission_reason: reason,
+
+ 
 
           p_duration_seconds: Math.max(0, Math.floor((Date.now() - (attemptStartedAtRef.current || Date.now())) / 1000)),
 
+ 
+
         });
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3236,7 +6468,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         result = {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3252,7 +6500,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
           answers: answersRef.current,
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3268,7 +6532,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
           totalMarks: Number(data?.totalMarks ?? 0),
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3284,6 +6564,14 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
           submittedAt: new Date().toISOString(),
 
  
@@ -3292,7 +6580,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         };
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3308,7 +6612,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         console.error("Submit quiz error:", error);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3324,7 +6644,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
           quizTitle: activeTitle,
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3340,7 +6676,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
           score: null,
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3356,7 +6708,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
           reason,
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3372,7 +6740,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
           error: error.message || "The server could not grade this attempt.",
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3388,7 +6772,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       }
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3404,7 +6804,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       const score = activeQuestions.reduce(
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3420,7 +6836,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
           total + (answersRef.current[question.id] === question.correctAnswer
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3436,7 +6868,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
             : 0),
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3452,7 +6900,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       );
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3468,7 +6932,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         (total, question) => total + (Number(question.marks) || 1), 0
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3484,7 +6964,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       result = {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3500,7 +6996,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         answers: answersRef.current,
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3516,7 +7028,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         totalMarks,
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3532,7 +7060,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         submittedAt: new Date().toISOString(),
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3548,7 +7092,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     }
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3572,7 +7140,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     setQuizSubmitted(true);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3588,7 +7172,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     setTimeLeft(0);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3612,6 +7212,22 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
   useEffect(() => {
 
  
@@ -3620,7 +7236,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     if (!quizStarted || quizSubmitted || page !== "attempt") return undefined;
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3644,7 +7284,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       const remaining = Math.max(
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3660,7 +7316,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         Math.ceil((deadlineRef.current - Date.now()) / 1000)
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3676,7 +7348,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       setTimeLeft(remaining);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3692,7 +7380,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     };
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3716,7 +7428,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     timerRef.current = setInterval(updateCountdown, 250);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3732,7 +7460,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       if (timerRef.current) {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3748,7 +7492,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         timerRef.current = null;
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3764,7 +7524,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     };
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3780,7 +7556,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3804,7 +7596,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
   useEffect(() => {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3820,7 +7636,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     const onVisibilityChange = () => {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3836,7 +7668,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       warningsRef.current += 1;
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3852,7 +7700,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       if (warningsRef.current >= Number(activeWarningLimit)) {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3868,7 +7732,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       } else {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3884,7 +7764,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       }
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3900,7 +7796,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     document.addEventListener("visibilitychange", onVisibilityChange);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3916,7 +7828,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3940,6 +7868,22 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
   useEffect(() => () => {
 
  
@@ -3948,7 +7892,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     if (timerRef.current) clearInterval(timerRef.current);
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3972,7 +7932,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
   function chooseAnswer(questionId, optionIndex) {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -3988,7 +7972,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     answersRef.current = updated;
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4004,7 +8004,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   }
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4028,6 +8052,14 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     return <div className="student-preview-page"><main className="student-preview-main"><section className="student-quiz-card"><h1>Loading quiz…</h1><p>Please wait while FormPilot loads the quiz.</p></section></main></div>;
 
  
@@ -4036,7 +8068,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   }
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4060,6 +8116,14 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     return <div className="student-preview-page"><main className="student-preview-main"><section className="student-quiz-card"><h1>Quiz link unavailable</h1><p>{errorMessage}</p><button className="primary-button" onClick={() => { window.history.replaceState({}, "", window.location.pathname); setErrorMessage(""); goTo("home"); }}>Go to FormPilot</button></section></main></div>;
 
  
@@ -4068,7 +8132,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   }
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4088,7 +8176,15 @@ function App() {
 
  
 
+ 
+
+ 
+
     const user = session?.user;
+
+ 
+
+ 
 
  
 
@@ -4096,7 +8192,15 @@ function App() {
 
  
 
+ 
+
+ 
+
       user?.user_metadata?.full_name ||
+
+ 
+
+ 
 
  
 
@@ -4104,7 +8208,15 @@ function App() {
 
  
 
+ 
+
+ 
+
       user?.user_metadata?.given_name ||
+
+ 
+
+ 
 
  
 
@@ -4116,7 +8228,19 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     return (
+
+ 
+
+ 
 
  
 
@@ -4124,7 +8248,15 @@ function App() {
 
  
 
+ 
+
+ 
+
         <header className="builder-navbar">
+
+ 
+
+ 
 
  
 
@@ -4132,7 +8264,15 @@ function App() {
 
  
 
+ 
+
+ 
+
             className="logo logo-button"
+
+ 
+
+ 
 
  
 
@@ -4140,7 +8280,15 @@ function App() {
 
  
 
+ 
+
+ 
+
           >
+
+ 
+
+ 
 
  
 
@@ -4148,7 +8296,15 @@ function App() {
 
  
 
+ 
+
+ 
+
             FormPilot
+
+ 
+
+ 
 
  
 
@@ -4160,7 +8316,19 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
           <div className="builder-actions">
+
+ 
+
+ 
 
  
 
@@ -4168,7 +8336,15 @@ function App() {
 
  
 
+ 
+
+ 
+
               className="secondary-button"
+
+ 
+
+ 
 
  
 
@@ -4176,7 +8352,15 @@ function App() {
 
  
 
+ 
+
+ 
+
             >
+
+ 
+
+ 
 
  
 
@@ -4184,13 +8368,27 @@ function App() {
 
  
 
+ 
+
+ 
+
             </button>
+
+ 
+
+ 
 
  
 
             <button className="secondary-button" onClick={loadAnalytics} disabled={analyticsLoading}>{analyticsLoading ? "Refreshing…" : "Refresh analytics"}</button>
 
+ 
+
             <button className="secondary-button" onClick={signOut}>
+
+ 
+
+ 
 
  
 
@@ -4198,11 +8396,23 @@ function App() {
 
  
 
+ 
+
+ 
+
             </button>
 
  
 
+ 
+
+ 
+
           </div>
+
+ 
+
+ 
 
  
 
@@ -4214,7 +8424,19 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         <main className="builder-main">
+
+ 
+
+ 
 
  
 
@@ -4222,7 +8444,15 @@ function App() {
 
  
 
+ 
+
+ 
+
             <span className="eyebrow">TEACHER DASHBOARD</span>
+
+ 
+
+ 
 
  
 
@@ -4230,7 +8460,15 @@ function App() {
 
  
 
+ 
+
+ 
+
             <p>Manage your FormPilot account and create quizzes.</p>
+
+ 
+
+ 
 
  
 
@@ -4242,7 +8480,19 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
           <section className="builder-card">
+
+ 
+
+ 
 
  
 
@@ -4250,7 +8500,15 @@ function App() {
 
  
 
+ 
+
+ 
+
             <p><strong>Name:</strong> {teacherName}</p>
+
+ 
+
+ 
 
  
 
@@ -4258,39 +8516,83 @@ function App() {
 
  
 
+ 
+
+ 
+
             <p><strong>Login method:</strong> Google</p>
 
  
 
+ 
+
+ 
+
           </section>
+
+ 
+
+ 
 
  
 
           <section className="builder-card analytics-overview-card">
 
+ 
+
             <div className="builder-section-title"><div><span className="eyebrow">PERFORMANCE CENTER</span><h2>Quiz analytics</h2><p>Real results from student attempts on quizzes published by your account.</p></div><span className="analytics-mark">↗</span></div>
+
+ 
 
             {analyticsError && <p className="analytics-error" role="alert">{analyticsError}</p>}
 
+ 
+
             {analyticsLoading && !analyticsData ? <p>Loading your quiz analytics…</p> : <>
+
+ 
 
               <div className="analytics-stat-grid">
 
+ 
+
                 <article className="analytics-stat"><span className="analytics-stat-icon">▤</span><span className="analytics-stat-label">Published quizzes</span><strong>{analyticsData?.quiz_count ?? 0}</strong><small>Your published assessments</small></article>
+
+ 
 
                 <article className="analytics-stat"><span className="analytics-stat-icon green">✓</span><span className="analytics-stat-label">Student attempts</span><strong>{analyticsData?.attempt_count ?? 0}</strong><small>Recorded submissions</small></article>
 
+ 
+
                 <article className="analytics-stat"><span className="analytics-stat-icon orange">◎</span><span className="analytics-stat-label">Average score</span><strong>{Number(analyticsData?.average_percent || 0).toFixed(1)}%</strong><small>Across recorded attempts</small></article>
+
+ 
 
               </div>
 
+ 
+
               <div className="analytics-list-heading"><div><h3>Performance by quiz</h3><p>Select a published quiz to see its detailed report.</p></div><button className="secondary-button" onClick={loadAnalytics} disabled={analyticsLoading}>Refresh</button></div>
+
+ 
 
               {!analyticsData?.quizzes?.length ? <div className="analytics-empty"><span>▥</span><h3>No analytics yet</h3><p>Publish a quiz after applying the analytics SQL migration. Student submissions will appear here.</p></div> : <div className="analytics-quiz-list">{analyticsData.quizzes.map((quiz) => <article className="analytics-quiz-row" key={quiz.id}><div className="analytics-quiz-icon">▤</div><div className="analytics-quiz-info"><strong>{quiz.title || "Untitled quiz"}</strong><span>{quiz.attempt_count || 0} attempts · Average {Number(quiz.average_percent || 0).toFixed(1)}%</span><div className="analytics-bar"><span style={{ width: `${Math.max(0, Math.min(100, Number(quiz.average_percent || 0)))}%` }} /></div></div><button className="primary-button" onClick={() => openQuizAnalytics(quiz.id)} disabled={analyticsLoading}>View report →</button></article>)}</div>}
 
+ 
+
             </>}
 
+ 
+
           </section>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4300,51 +8602,101 @@ function App() {
 
           <section className="builder-card">
 
+ 
+
             <div className="builder-section-title">
+
+ 
 
               <div><h2>My Draft Quizzes</h2><p>Your drafts are saved privately to your teacher account.</p></div>
 
+ 
+
               <button className="secondary-button" onClick={loadDrafts} disabled={draftsLoading}>{draftsLoading ? "Refreshing…" : "Refresh"}</button>
+
+ 
 
             </div>
 
+ 
+
             {draftsLoading ? <p>Loading your drafts…</p> : drafts.length === 0 ? (
+
+ 
 
               <p>You don't have any cloud drafts yet. Create a quiz and click Save draft.</p>
 
+ 
+
             ) : (
+
+ 
 
               <div className="draft-list">
 
+ 
+
                 {drafts.map((draft) => (
+
+ 
 
                   <article className="builder-card" key={draft.id}>
 
+ 
+
                     <h3>{draft.title || "Untitled quiz"}</h3>
+
+ 
 
                     {draft.description && <p>{draft.description}</p>}
 
+ 
+
                     <p>{draft.questions?.length || 0} questions · {draft.duration} minutes · Updated {draft.updated_at ? new Date(draft.updated_at).toLocaleString() : "recently"}</p>
+
+ 
 
                     <div className="builder-actions">
 
+ 
+
                       <button className="primary-button" onClick={() => openDraft(draft)}>Continue editing</button>
+
+ 
 
                       <button className="secondary-button" onClick={() => deleteDraft(draft.id)}>Delete draft</button>
 
+ 
+
                     </div>
+
+ 
 
                   </article>
 
+ 
+
                 ))}
+
+ 
 
               </div>
 
+ 
+
             )}
+
+ 
 
             <button className="primary-button" onClick={openBuilder}>+ Create a quiz</button>
 
+ 
+
           </section>
+
+ 
+
+ 
 
  
 
@@ -4352,7 +8704,15 @@ function App() {
 
  
 
+ 
+
+ 
+
       </div>
+
+ 
+
+ 
 
  
 
@@ -4360,7 +8720,19 @@ function App() {
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4370,27 +8742,57 @@ function App() {
 
   if (page === "quiz-analytics") {
 
+ 
+
     const report = selectedQuizAnalytics;
+
+ 
 
     const quiz = report?.quiz || {};
 
+ 
+
     const attempts = report?.attempts || [];
+
+ 
 
     const questionsReport = report?.question_stats || [];
 
+ 
+
     return <div className="builder-page"><header className="builder-navbar"><button className="logo logo-button" onClick={() => goTo("home")}><span className="logo-icon">F</span>FormPilot</button><div className="builder-actions"><button className="secondary-button" onClick={() => { goTo("dashboard"); loadAnalytics(); }}>← Dashboard</button><button className="secondary-button" onClick={downloadQuizCsv} disabled={!attempts.length}>Export CSV ↓</button></div></header><main className="builder-main"><div className="builder-heading"><span className="eyebrow">INDIVIDUAL QUIZ REPORT</span><h1>{quiz.title || "Quiz performance"}</h1><p>Review student results, score patterns, and question difficulty.</p></div>
+
+ 
 
       <div className="analytics-stat-grid report-stats"><article className="analytics-stat"><span className="analytics-stat-icon">▤</span><span className="analytics-stat-label">Attempts</span><strong>{report?.summary?.attempt_count ?? attempts.length}</strong><small>Recorded submissions</small></article><article className="analytics-stat"><span className="analytics-stat-icon green">◎</span><span className="analytics-stat-label">Average score</span><strong>{Number(report?.summary?.average_percent || 0).toFixed(1)}%</strong><small>Of available marks</small></article><article className="analytics-stat"><span className="analytics-stat-icon orange">★</span><span className="analytics-stat-label">Highest score</span><strong>{Number(report?.summary?.highest_percent || 0).toFixed(1)}%</strong><small>Best recorded attempt</small></article><article className="analytics-stat"><span className="analytics-stat-icon red">!</span><span className="analytics-stat-label">Tab warnings</span><strong>{report?.summary?.tab_warnings ?? 0}</strong><small>Across attempts</small></article></div>
 
+ 
+
       <section className="builder-card"><div className="analytics-list-heading"><div><h2>Question-wise accuracy</h2><p>Percentage of attempts answering each question correctly.</p></div></div>{!questionsReport.length ? <p>No question data is available yet.</p> : <div className="question-analytics-list">{questionsReport.map((question, index) => <article className="question-analytics-row" key={question.id || index}><div className="question-number">{index + 1}</div><div className="question-analytics-info"><strong>{question.text || `Question ${index + 1}`}</strong><span>{question.correct_count || 0} correct out of {question.attempt_count || 0} responses</span><div className="analytics-bar"><span style={{ width: `${Math.max(0, Math.min(100, Number(question.accuracy_percent || 0)))}%` }} /></div></div><strong className="accuracy-value">{Number(question.accuracy_percent || 0).toFixed(1)}%</strong></article>)}</div>}</section>
 
+ 
+
       <section className="builder-card"><div className="analytics-list-heading"><div><h2>Student results</h2><p>Student details are collected before each quiz attempt.</p></div><button className="secondary-button" onClick={downloadQuizCsv} disabled={!attempts.length}>Export CSV</button></div>{!attempts.length ? <div className="analytics-empty"><span>◷</span><h3>No student attempts yet</h3><p>Share your quiz link with students. Their completed submissions will appear here.</p></div> : <div className="analytics-table-wrap"><table className="analytics-table"><thead><tr><th>Student</th><th>Register no.</th><th>Score</th><th>Time</th><th>Warnings</th><th>Submission</th></tr></thead><tbody>{attempts.map((attempt) => <tr key={attempt.id}><td><strong>{attempt.student_name || "Student"}</strong><small>{attempt.student_email || ""}</small></td><td>{attempt.register_number || "—"}</td><td><strong>{attempt.score} / {attempt.total_marks}</strong><small>{attempt.total_marks > 0 ? `${(Number(attempt.score) / Number(attempt.total_marks) * 100).toFixed(1)}%` : "—"}</small></td><td>{Math.floor((Number(attempt.duration_seconds) || 0) / 60)}m {(Number(attempt.duration_seconds) || 0) % 60}s</td><td><span className={`warning-pill ${(Number(attempt.tab_warnings) || 0) > 0 ? "has-warnings" : ""}`}>{attempt.tab_warnings || 0}</span></td><td><span className="submission-pill">{String(attempt.submission_reason || "manual").replaceAll("-", " ")}</span><small>{attempt.submitted_at ? new Date(attempt.submitted_at).toLocaleString() : ""}</small></td></tr>)}</tbody></table></div>}</section></main></div>;
+
+ 
 
   }
 
  
 
+ 
+
+ 
+
   if (page === "builder") {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4406,6 +8808,14 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       <div className="builder-page">
 
  
@@ -4414,7 +8824,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         <header className="builder-navbar">
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4430,7 +8856,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
           <span className="draft-status">Quiz editor · Draft</span>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4446,7 +8888,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
             <button className="secondary-button" onClick={() => goTo("home")}>Home</button>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4462,7 +8920,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
             <button className="secondary-button" onClick={saveDraft} disabled={draftSaving}>{draftSaving ? "Saving…" : "Save draft"}</button>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4478,7 +8952,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
             <button className="primary-button" onClick={publishQuiz} disabled={publishing}>{publishing ? "Publishing…" : "Publish quiz ↗"}</button><span className="draft-status">{session?.user?.email || "Teacher account"}</span><button className="secondary-button" onClick={signOut}>Sign out</button>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4494,7 +8984,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         </header>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4510,7 +9016,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
           <div className="builder-heading"><span className="eyebrow">QUIZ BUILDER</span><h1>Create your assessment</h1><p>Build your questions and configure your quiz settings.</p></div>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4526,6 +9048,14 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
           {errorMessage && <section className="builder-card"><p role="alert">{errorMessage}</p></section>}
 
  
@@ -4534,7 +9064,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
           <section className="builder-card">
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4550,7 +9096,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
             <input id="builder-title" className="builder-input title-input" value={title} onChange={(event) => setTitle(event.target.value)} placeholder="e.g. Java Programming Quiz" />
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4566,6 +9128,14 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
             <textarea id="builder-description" className="builder-input" value={description} onChange={(event) => setDescription(event.target.value)} placeholder="Add instructions for students..." rows={3} />
 
  
@@ -4574,7 +9144,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
           </section>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4590,7 +9176,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
             <div className="builder-section-title"><div><span className="eyebrow">CONFIGURATION</span><h2>Quiz settings</h2></div><span className="settings-symbol">⚙</span></div>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4606,7 +9208,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
               <div className="setting-field"><label htmlFor="duration">Time limit</label><select id="duration" className="builder-input" value={duration} onChange={(event) => setDuration(event.target.value)}>{[1,5,10,15,20,30,45,60,90,120].map((minutes) => <option key={minutes} value={minutes}>{minutes} minutes</option>)}</select><small>The quiz automatically submits when time expires.</small></div>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4622,7 +9240,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
             </div>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4638,7 +9272,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
           </section>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4654,7 +9304,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
           {questions.map((question, questionIndex) => (
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4670,7 +9336,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
               <div className="question-card-heading"><span className="question-number">{String(questionIndex + 1).padStart(2, "0")}</span><strong>Multiple-choice question</strong><button className="delete-question" onClick={() => deleteQuestion(question.id)} disabled={questions.length === 1}>Delete</button></div>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4686,7 +9368,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
               <textarea id={`question-${question.id}`} className="builder-input" value={question.text} onChange={(event) => updateQuestion(question.id, "text", event.target.value)} placeholder="Type your question here..." rows={2} />
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4702,7 +9400,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
               <div className="builder-options">
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4718,7 +9432,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
                   <div className="builder-option" key={optionIndex}>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4734,7 +9464,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
                     <input className="builder-input option-input" value={option} onChange={(event) => updateOption(question.id, optionIndex, event.target.value)} placeholder={`Option ${optionIndex + 1}`} />
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4750,7 +9496,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
                     <button type="button" className="remove-option-button" onClick={() => deleteOption(question.id, optionIndex)} disabled={question.options.length <= 2}>×</button>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4766,7 +9528,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
                 ))}
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4782,7 +9560,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
               <button type="button" className="add-option-button" onClick={() => addOption(question.id)}>+ Add option</button>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4798,7 +9592,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
             </section>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4814,7 +9624,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
           <button className="add-question-wide" onClick={addQuestion}>+ Add another question</button>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4830,7 +9656,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         </main>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4846,6 +9688,14 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     );
 
  
@@ -4854,7 +9704,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   }
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4878,7 +9752,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     return (
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4894,7 +9784,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         <header className="builder-navbar"><button className="logo logo-button" onClick={() => goTo("builder")}><span className="logo-icon">F</span>FormPilot</button><span className="draft-status">Quiz preview · Teacher view</span><button className="secondary-button" onClick={() => goTo("builder")}>← Edit quiz</button></header>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4910,7 +9816,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
           <span className="eyebrow">QUIZ PREVIEW</span><h1>{title}</h1>{description && <p>{description}</p>}
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4926,7 +9848,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
           <div className="preview-question-progress">Question {previewIndex + 1} of {questions.length}</div>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4942,7 +9880,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
           {(questions[previewIndex]?.options || []).map((option, index) => <div className="student-answer-option" key={index}><span className="preview-radio">{String.fromCharCode(65 + index)}</span>{option}</div>)}
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4958,7 +9912,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         </section></main>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4974,6 +9944,14 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     );
 
  
@@ -4982,7 +9960,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   }
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -5006,6 +10008,14 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     return <div className="student-preview-page"><header className="builder-navbar"><div className="logo"><span className="logo-icon">F</span>FormPilot</div><span className="draft-status">Student quiz</span></header><main className="student-preview-main"><section className="student-quiz-card"><span className="eyebrow">ASSESSMENT</span><h1>{studentQuiz?.title}</h1>{studentQuiz?.description && <p>{studentQuiz.description}</p>}<div className="preview-meta"><span>{studentQuiz?.questions?.length || 0} questions</span><span>◷ {studentQuiz?.duration} minutes</span><span>{studentQuiz?.warning_limit} warnings allowed</span></div><div className="student-identity-form"><h2>Before you begin</h2><p>Enter your details so your teacher can identify your result in the performance report.</p><label htmlFor="student-name">Full name *</label><input id="student-name" className="builder-input" value={studentName} onChange={(event) => setStudentName(event.target.value)} placeholder="Enter your full name" autoComplete="name"/><label htmlFor="student-register">Register number *</label><input id="student-register" className="builder-input" value={studentRegisterNumber} onChange={(event) => setStudentRegisterNumber(event.target.value)} placeholder="Enter your register number"/><label htmlFor="student-email">Email address *</label><input id="student-email" type="email" className="builder-input" value={studentEmail} onChange={(event) => setStudentEmail(event.target.value)} placeholder="name@example.com" autoComplete="email"/><p className="identity-privacy-note">Your details are shared with the quiz creator for assessment reporting.</p></div><p>When you start, the timer begins. Leaving the quiz tab may trigger a warning or automatic submission.</p><button className="primary-button" onClick={startQuizAttempt}>Start quiz →</button></section></main></div>;
 
  
@@ -5014,7 +10024,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   }
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -5038,7 +10072,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     if (quizSubmitted && finalResult) {
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -5054,7 +10104,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     }
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -5070,6 +10136,14 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     if (!question) return <div className="student-preview-page"><main className="student-preview-main"><section className="student-quiz-card"><h1>Quiz has no questions</h1></section></main></div>;
 
  
@@ -5078,7 +10152,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
     return <div className="student-preview-page"><header className="builder-navbar"><div className="logo"><span className="logo-icon">F</span>FormPilot</div><div className={`live-timer ${timeLeft <= 60 ? "timer-urgent" : ""}`}><span>◷</span> {formatTime(timeLeft)}</div><span className="draft-status">Quiz in progress · {tabWarnings}/{activeWarningLimit} warnings</span></header><main className="student-preview-main"><section className="student-quiz-card"><span className="eyebrow">ASSESSMENT</span><h1>{activeTitle}</h1>{activeDescription && <p>{activeDescription}</p>}<div className="preview-meta"><span>{activeQuestions.length} questions</span><span>Question {previewIndex + 1} of {activeQuestions.length}</span></div><div className="live-progress-track"><div style={{ width: `${((previewIndex + 1) / activeQuestions.length) * 100}%` }} /></div><h2>{question.text}</h2>{question.options.map((option, index) => <label className={`student-answer-option ${studentAnswers[question.id] === index ? "answer-selected" : ""}`} key={index}><input type="radio" name={`student-${question.id}`} checked={studentAnswers[question.id] === index} onChange={() => chooseAnswer(question.id, index)} /><span className="preview-radio">{String.fromCharCode(65 + index)}</span>{option}</label>)}<div className="preview-bottom"><button className="secondary-button" disabled={previewIndex === 0} onClick={() => setPreviewIndex((index) => index - 1)}>Previous</button>{previewIndex < activeQuestions.length - 1 ? <button className="primary-button" onClick={() => setPreviewIndex((index) => index + 1)}>Next question →</button> : <button className="primary-button" onClick={() => submitQuiz("manual")}>Submit quiz</button>}</div></section></main></div>;
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -5102,7 +10192,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
   return (
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -5118,7 +10232,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       <header className="navbar"><a className="logo" href="#"><span className="logo-icon">F</span>FormPilot</a><nav><a href="#features">Features</a><a href="#how-it-works">How it works</a></nav><div className="builder-actions">{session ? <><span className="draft-status">{session.user?.email}</span><button className="secondary-button" onClick={openDashboard}>Dashboard</button><button className="secondary-button" onClick={signOut}>Sign out</button></> : <button className="secondary-button" onClick={signInWithGoogle} disabled={authLoading}>{authLoading ? "Checking login…" : "Sign in with Google"}</button>}<button className="nav-button" onClick={openBuilder}>Create a quiz <span>↗</span></button></div></header>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -5134,7 +10264,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       <main>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -5150,7 +10296,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
           <div className="preview-area"><div className="preview-glow" /><div className="quiz-preview"><div className="preview-top"><div><span className="preview-label">LIVE PREVIEW</span><h3>Weekly Assessment</h3></div><span className="timer">◷ 14:32</span></div><div className="progress-info"><span>Question 2 of 10</span><span>20% completed</span></div><div className="progress-bar"><div /></div><h4>Which language runs natively in a web browser?</h4><div className="answer-option">○ Python</div><div className="answer-option selected">◉ JavaScript <span>✓</span></div><div className="answer-option">○ C++</div><div className="answer-option">○ Java</div><div className="preview-bottom"><span>Question 2 / 10</span><button>Next question →</button></div></div><div className="floating-card warning-card"><span className="warning-icon">!</span><div><strong>Tab-switch warning</strong><p>Warnings are tracked</p></div></div><div className="floating-card security-card"><span className="security-icon">✓</span><div><strong>Quiz protected</strong><p>Correct answers stay private</p></div></div></div>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -5166,7 +10328,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         <section className="stats"><div><strong>01</strong><span>Create a quiz</span></div><div><strong>02</strong><span>Share a link</span></div><div><strong>03</strong><span>Review results</span></div></section>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -5182,7 +10360,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
         <section className="how-section" id="how-it-works"><span className="eyebrow">GET STARTED IN MINUTES</span><h2>Your next quiz starts here.</h2><p>Create it, share it, and let FormPilot handle the rest.</p><button className="primary-button" onClick={openBuilder}>Start creating <span>→</span></button></section>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -5198,7 +10392,23 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
       <footer><a className="logo" href="#"><span className="logo-icon">F</span>FormPilot</a><span>Smarter assessments start here.</span></footer>
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
@@ -5214,6 +10424,14 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
   );
 
  
@@ -5222,7 +10440,31 @@ function App() {
 
  
 
+ 
+
+ 
+
+ 
+
+ 
+
 }
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
